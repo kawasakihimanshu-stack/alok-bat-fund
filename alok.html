@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Alok - Bat Fund</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    text-align:center;
+}
+
+/* Navbar */
+nav{
+    padding:15px;
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+/* Main Box */
+.container{
+    margin-top:50px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:18px;
+    opacity:0.8;
+}
+
+/* Card */
+.card{
+    margin:40px auto;
+    padding:30px;
+    width:320px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform: scale(1.05);
+}
+
+/* QR */
+.qr img{
+    width:200px;
+    border-radius:10px;
+    margin:20px 0;
+}
+
+/* Button */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#00ffcc;
+    color:black;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00cc99;
+}
+
+/* Progress */
+.progress{
+    margin-top:20px;
+    height:10px;
+    background:#333;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#00ffcc;
+    transition:1s;
+}
+
+/* Footer */
+footer{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    padding:10px;
+    font-size:14px;
+    opacity:0.7;
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<nav>🏏 Help Alok Get His Bat</nav>
+
+<div class="container">
+    <h1>Donate for Alok's Bat</h1>
+    <p>Target: ₹500 | Every rupee matters 🙏</p>
+
+    <div class="card">
+        <div class="qr">
+            <!-- CHANGE THIS QR IMAGE -->
+            <img src="qrcode.jpeg" alt="QR Code">
+        </div>
+
+        <h3 id="amount">₹0 Collected</h3>
+
+        <button onclick="donate()">I Paid 👍</button>
+
+        <div class="progress">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    adhyan@ copyright ©
+</footer>
+
+<script>
+let total = 0;
+let goal = 500;
+
+function donate(){
+    let amount = prompt("Enter amount you donated:");
+    
+    if(amount && !isNaN(amount)){
+        total += parseInt(amount);
+        
+        document.getElementById("amount").innerText = "₹" + total + " Collected";
+        
+        let percent = (total/goal)*100;
+        document.getElementById("progress").style.width = percent + "%";
+        
+        if(total >= goal){
+            alert("Target Completed 🎉");
+        }
+    } else {
+        alert("Enter valid amount");
+    }
+}
+</script>
+<img src="alok1.jpeg" alt="">
+<img src="alok2.jpeg" alt="">
+<p>I FELL SOOOO BAD </p>
+
+</body>
+</html>
